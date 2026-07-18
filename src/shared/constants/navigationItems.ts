@@ -50,4 +50,9 @@ export const NAV_ITEMS: NavItem[] = [
     path: "/teams",
     icon: IconSettings,
   },
+  {
+    label: "Reports",
+    path: "/reports",
+    icon: IconSettings,
+  },
 ];
