@@ -19,6 +19,7 @@ import OrganizationTeams from "../../features/organizations/pages/OrganizationTe
 import TeamDetails from "../../features/organizations/pages/TeamDetails";
 import Tasks from "../../features/tasks/pages/Tasks";
 import Reports from "../../features/reports/pages/Reports";
+import Tasks from "../../features/tasks/pages/Tasks";
 
 export const router = createBrowserRouter([
   {
@@ -88,6 +89,10 @@ export const router = createBrowserRouter([
       {
         path: "/reports",
         element: <Reports />,
+      },
+      {
+        path: "/tasks",
+        element: <Tasks />,
       },
     ],
   },
