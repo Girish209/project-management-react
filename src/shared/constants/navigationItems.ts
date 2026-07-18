@@ -61,8 +61,8 @@ export const NAV_ITEMS: NavItem[] = [
     icon: IconSettings,
   },
   {
-    label: "Tasks",
-    path: "/tasks",
+    label: "Notifications",
+    path: "/notifications",
     icon: IconSettings,
   },
 ];
