@@ -2,15 +2,15 @@ import { type Project } from "../types/project.types";
 
 export const projects: Project[] = [
   {
-    id: 1,
+    id: "1",
     name: "Project Management System",
     key: "PMS",
     description: "Internal project management platform",
     status: "active",
     startDate: "2026-06-01",
     endDate: "2026-09-30",
-    progress: 65,
-    ownerId: 1,
+    // progress: 65,
+    // ownerId: 1,
     memberCount: 5,
     taskCount: 40,
     completedTaskCount: 26,

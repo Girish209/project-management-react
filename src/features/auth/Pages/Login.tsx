@@ -9,27 +9,29 @@ import {
   TextInput,
   Title,
 } from "@mantine/core";
-import { Link } from "react-router-dom";
-import {useForm} from "@mantine/form"
-// import  {zodResolver} from "mantine-form-zod-resolver"
-import {  type LoginFormData, loginSchema } from "../../../shared/validations/auth.validation";
+import { useForm } from "@mantine/form";
 import { zod4Resolver } from "mantine-form-zod-resolver";
+import { Link } from "react-router-dom";
+
+import { useAuth } from "../hooks/useAuth";
+import {
+  type LoginFormData,
+  loginSchema,
+} from "../../../shared/validations/auth.validation";
 
 export default function Login() {
+  const { loginMutation } = useAuth();
 
   const form = useForm<LoginFormData>({
     initialValues: {
       email: "",
       password: "",
     },
-    validate: zod4Resolver(loginSchema)
+    validate: zod4Resolver(loginSchema),
   });
 
   const handleSubmit = (values: LoginFormData) => {
-    console.log(values);
-
-    // Later:
-    // loginMutation.mutate(values);
+    loginMutation.mutate(values);
   };
 
   return (
@@ -59,10 +61,12 @@ export default function Login() {
 
             <Checkbox label="Remember me" />
 
-            <Button type="submit" size="md">Sign In</Button>
+            <Button type="submit" size="md" loading={loginMutation.isPending}>
+              Sign In
+            </Button>
 
             <Text ta="center" size="sm">
-              Don't have an account?{" "}
+              Don&apos;t have an account?{" "}
               <Anchor component={Link} to="/register">
                 Create account
               </Anchor>

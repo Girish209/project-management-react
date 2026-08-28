@@ -6,41 +6,76 @@ export type ProjectStatus =
   | "archived";
 
 export interface Project {
-  id: number;
+  id: string;
   name: string;
   key: string;
   description: string;
   status: ProjectStatus;
+  start_date: string;
+  end_date: string;
+  // progress: number;
+  owner_member_id?: string;
+  memberCount?: number;
+  taskCount?: number;
+  completedTaskCount?: number;
+  created_at?: string;
+  updated_at?: string;
+  archieved_at?: string;
+}
 
-  startDate: string;
-  endDate: string;
+export interface ProjectResponse {
+  success: boolean;
+  message: string;
+  data: Project;
+}
 
-  progress: number;
+export interface PaginationLink {
+  url: string | null;
+  label: string;
+  active: boolean;
+}
 
-  ownerId: number;
+export interface PaginationMeta {
+  current_page: number;
+  from: number | null;
+  last_page: number;
+  links: PaginationLink[];
+  path: string;
+  per_page: number;
+  to: number | null;
+  total: number;
+}
 
-  memberCount: number;
-  taskCount: number;
-  completedTaskCount: number;
-
-  createdAt: string;
-  updatedAt: string;
+export interface ProjectListResponse {
+  success: boolean;
+  message: string;
+  data: Project[];
+  links: {
+    first: string;
+    last: string;
+    prev: string | null;
+    next: string | null;
+  };
+  meta: PaginationMeta;
 }
 
 export interface CreateProjectPayload {
   name: string;
   key: string;
   description: string;
-  startDate: string;
-  endDate: string;
+  start_date: string;
+  end_date: string;
+  owner_member_id?: string | null;
 }
 
 export interface UpdateProjectPayload {
   name?: string;
+  key?: string;
   description?: string;
   status?: ProjectStatus;
-  startDate?: string;
-  endDate?: string;
+  start_date?: string;
+  end_date?: string;
+  owner_member_id?: string | null;
 }
 
 export type MemberRole =
@@ -63,3 +98,7 @@ export interface ProjectFilters {
   status?: ProjectStatus;
 }
 
+export interface DeleteProjectResponse {
+  success: boolean;
+  message: string;
+}

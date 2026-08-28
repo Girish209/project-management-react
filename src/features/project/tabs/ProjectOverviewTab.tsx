@@ -11,10 +11,15 @@ import {
   Title,
 } from "@mantine/core";
 // import { IconCalendar, IconChecklist, IconUsers } from "@tabler/icons-react";
-import { projectDetails } from "../mock/project.mock";
+// import { projectDetails } from "../mock/project.mock";
 import { projectMembers } from "../mock/member.mock";
+import { useSelector } from "react-redux";
+import type { RootState } from "../../../app/store/store";
 
 export default function ProjectOverviewTab() {
+  const projectDetails = useSelector(
+    (state: RootState) => state.project.selectedProject,
+  );
   return (
     <Stack gap="lg" mt={10}>
       {/* About */}
@@ -23,7 +28,7 @@ export default function ProjectOverviewTab() {
           About Project
         </Title>
 
-        <Text c="dimmed">{projectDetails.description}</Text>
+        <Text c="dimmed">{projectDetails?.description}</Text>
       </Card>
 
       {/* Stats */}
@@ -102,7 +107,7 @@ export default function ProjectOverviewTab() {
               Start Date
             </Text>
 
-            <Text fw={500}>{projectDetails.startDate}</Text>
+            <Text fw={500}>{projectDetails?.start_date}</Text>
           </Grid.Col>
 
           <Grid.Col span={6}>
@@ -110,7 +115,7 @@ export default function ProjectOverviewTab() {
               End Date
             </Text>
 
-            <Text fw={500}>{projectDetails.endDate}</Text>
+            <Text fw={500}>{projectDetails?.end_date}</Text>
           </Grid.Col>
         </Grid>
       </Card>

@@ -9,25 +9,62 @@ import {
   Title,
 } from "@mantine/core";
 import { useForm } from "@mantine/form";
-import { type RegisterFormData, registerSchema } from "../../../shared/validations/auth.validation";
-import { Link } from "react-router-dom";
 import { zod4Resolver } from "mantine-form-zod-resolver";
+import { Link } from "react-router-dom";
+
+import { useAuth } from "../hooks/useAuth";
+import {
+  type RegisterFormData,
+  registerSchema,
+} from "../../../shared/validations/auth.validation";
 
 const Register = () => {
+  const { registerMutation } = useAuth();
+
   const form = useForm<RegisterFormData>({
-    initialValues:{
+    initialValues: {
       firstName: "",
       lastName: "",
       email: "",
       password: "",
-      confirmPassword: ""
+      confirmPassword: "",
     },
-    validate: zod4Resolver(registerSchema)
+    validate: zod4Resolver(registerSchema),
   });
 
   const handleSubmit = (values: RegisterFormData) => {
-    console.log(values)
-  }
+    registerMutation.mutate(
+      {
+        first_name: values.firstName,
+        last_name: values.lastName,
+        email: values.email,
+        password: values.password,
+        password_confirmation: values.confirmPassword,
+      },
+      {
+        onError: (error) => {
+          const fieldNames: Record<string, keyof RegisterFormData> = {
+            first_name: "firstName",
+            last_name: "lastName",
+            email: "email",
+            password: "password",
+            password_confirmation: "confirmPassword",
+          };
+
+          Object.entries(error.response?.data.errors ?? {}).forEach(
+            ([field, messages]) => {
+              const formField = fieldNames[field];
+
+              if (formField) {
+                form.setFieldError(formField, messages[0] ?? "Invalid value");
+              }
+            },
+          );
+        },
+      },
+    );
+  };
+
   return (
     <Stack justify="center" align="center" h="100%" p="xl">
       <Paper maw={450} w="100%" p="xl" radius="md">
@@ -73,7 +110,12 @@ const Register = () => {
               {...form.getInputProps("confirmPassword")}
             />
 
-            <Button type="submit" fullWidth size="md">
+            <Button
+              type="submit"
+              fullWidth
+              size="md"
+              loading={registerMutation.isPending}
+            >
               Create Account
             </Button>
 
